@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Snake</h1>
+      <section class="hud" aria-label="Game status">
+        <p>Score: <span id="score">0</span></p>
+        <p id="status">Running</p>
+      </section>
+
+      <section id="grid" class="grid" aria-label="Snake game board"></section>
+
+      <section class="controls" aria-label="Game controls">
+        <button id="restart" type="button">Restart</button>
+        <button id="pause" type="button">Pause</button>
+      </section>
+
+      <section class="touch-controls" aria-label="Directional controls">
+        <button type="button" data-direction="up">Up</button>
+        <div>
+          <button type="button" data-direction="left">Left</button>
+          <button type="button" data-direction="down">Down</button>
+          <button type="button" data-direction="right">Right</button>
+        </div>
+      </section>
+
+      <p class="help">
+        Keyboard: Arrow keys / WASD. Space: pause. Enter: restart.
+      </p>
+    </main>
+
+    <script src="./snake-logic.js"></script>
+    <script src="./snake.js"></script>
+  </body>
+</html>
