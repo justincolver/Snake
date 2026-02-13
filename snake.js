@@ -11,6 +11,8 @@
   var statusEl = document.getElementById("status");
   var restartBtn = document.getElementById("restart");
   var pauseBtn = document.getElementById("pause");
+  var TURN_LEFT = { up: "left", left: "down", down: "right", right: "up" };
+  var TURN_RIGHT = { up: "right", right: "down", down: "left", left: "up" };
 
   var state = SnakeLogic.createInitialState({ rows: ROWS, cols: COLS, randomFn: Math.random });
 
@@ -67,13 +69,19 @@
     state = SnakeLogic.requestDirection(state, direction);
   }
 
+  function turn(side) {
+    var basis = state.requestedDirection || state.direction;
+    var next = side === "left" ? TURN_LEFT[basis] : TURN_RIGHT[basis];
+    if (next) {
+      setDirection(next);
+    }
+  }
+
   document.addEventListener("keydown", function (event) {
     var key = event.key.toLowerCase();
 
-    if (key === "arrowup" || key === "w") setDirection("up");
-    if (key === "arrowdown" || key === "s") setDirection("down");
-    if (key === "arrowleft" || key === "a") setDirection("left");
-    if (key === "arrowright" || key === "d") setDirection("right");
+    if (key === "arrowleft" || key === "a") turn("left");
+    if (key === "arrowright" || key === "d") turn("right");
 
     if (key === " ") {
       event.preventDefault();
@@ -92,9 +100,9 @@
     render();
   });
 
-  document.querySelectorAll("[data-direction]").forEach(function (button) {
+  document.querySelectorAll("[data-turn]").forEach(function (button) {
     button.addEventListener("click", function () {
-      setDirection(button.getAttribute("data-direction"));
+      turn(button.getAttribute("data-turn"));
     });
   });
 
