@@ -8,13 +8,22 @@
   </head>
   <body>
     <main class="app">
-      <h1>Snake</h1>
+      <header class="topbar">
+        <div>
+          <h1>Snake</h1>
+          <p class="subtitle">Arcade Classic</p>
+        </div>
+        <p class="best">Best: <span id="bestScore">0</span></p>
+      </header>
+
       <section class="hud" aria-label="Game status">
         <p>Score: <span id="score">0</span></p>
         <p id="status">Running</p>
       </section>
 
-      <section id="grid" class="grid" aria-label="Snake game board"></section>
+      <section class="board-wrap" aria-label="Snake game board">
+        <canvas id="board" width="600" height="600"></canvas>
+      </section>
 
       <section class="controls" aria-label="Game controls">
         <button id="restart" type="button">Restart</button>
@@ -29,6 +38,11 @@
       <p class="help">
         Keyboard: Left/A = turn left, Right/D = turn right, Space = pause, Enter = restart.
       </p>
+
+      <section class="scores" aria-label="High scores">
+        <h2>High Scores</h2>
+        <ol id="highScores"></ol>
+      </section>
     </main>
 
     <script src="./snake-logic.js"></script>
